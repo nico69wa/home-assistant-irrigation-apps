@@ -1,5 +1,5 @@
 name: "Irrigation Control"
-version: "0.1.0"
+version: "0.2.0"
 slug: "irrigation_control"
 description: "Shared irrigation schedules and station management"
 url: "https://github.com/nico69wa/home-assistant-irrigation"
@@ -15,6 +15,7 @@ boot: auto
 init: false
 ingress: true
 ingress_port: 8099
+homeassistant_api: true
 panel_admin: false
 panel_icon: "mdi:sprinkler"
 panel_title: "Irrigation"
