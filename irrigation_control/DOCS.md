@@ -2,6 +2,8 @@
 
 This app serves the irrigation interface through Home Assistant ingress. Home Assistant handles user authentication; the app only accepts requests forwarded by the Supervisor.
 
+On a phone, the schedule shows one day at a time with a run list and Gantt. Tap a run to edit it. Backup and Restore remain available on larger screens.
+
 ## Data storage
 
 The app stores shared schedules, station configuration, saved watering blocks, configuration and revision history, simulator runtime, and Relayset 1 manual-control runtime in `/data/irrigation.sqlite`. The Supervisor keeps `/data` across app updates and includes it in Home Assistant backups. The simulator runs in the app service, not in the browser, and restores its saved state after an app restart.
