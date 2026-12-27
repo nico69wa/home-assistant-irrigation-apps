@@ -34,7 +34,9 @@ Add controller 4 or another controller under **Admin → Station table → Addit
 
 The zone relay is turned on before the shared pump relay. Shutdown turns the pump off before closing the zone. Startup recovery attempts to stop a persisted run. Relayset 1 relay outputs are reported as physically tested to default OFF on startup/reset and Home Assistant/network loss. Independent pump dry-run and overload protection are reported as installed and physically tested. In an emergency, physically isolate the bore pump at its local disconnect; browser controls are not the sole means of pump isolation. Verify additional relaysets' fail-off operation before connecting loads.
 
-Each relay switch service call and its state confirmation share a 30-second deadline. Other monitoring and shutdown fault handling remain active. A stop request can wait for an in-progress command; physically isolate the pump in an emergency.
+The app waits at least three seconds after a station's switch-on confirmation before switching on another station, including across manual handovers. Parallel watering remains available; scheduled finish times stay unchanged, so delayed starts receive less water. If the pump was off, it starts after all starting zones are confirmed, so both zones can water for less time. After an app restart the first station may also wait three seconds. Commands issued outside this app are not covered, and this software delay does not replace checking the electrical supply.
+
+Each relay switch service call and its state confirmation share a 30-second deadline. Other monitoring and shutdown fault handling remain active. A stop request can wait for an in-progress command or station-start delay; physically isolate the pump in an emergency.
 
 Stations assigned to a relayset are shown with it in brackets: **(2-4)** is relayset 2, output 4. The suffix follows the assignment and is not part of the stored station name.
 
