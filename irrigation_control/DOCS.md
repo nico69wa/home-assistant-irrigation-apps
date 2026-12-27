@@ -4,6 +4,8 @@ This app serves the irrigation interface through Home Assistant ingress. Home As
 
 On a phone, the schedule shows one day at a time with a run list and Gantt. Tap a run to edit it. Backup and Restore remain available on larger screens.
 
+On the manual watering page, **Next zone** ends the current station early and starts the next queued station. **Stop manual watering** cancels the remaining queue and returns to the schedule.
+
 Use **Admin → Saved blocks** to build and visualise continuous sequences with optional parallel station pairs. The editor uses the schedule's flow and duration rules, without gaps between groups. Opening an older block removes its fixed group times in the editing draft; saving the block does not change existing schedules. The Admin page is organisational and does not add a separate access restriction.
 
 ## Data storage
