@@ -6,6 +6,8 @@ On a phone, the schedule shows one day at a time with a run list and Gantt. Tap 
 
 On the manual watering page, **Next zone** ends the current station early and starts the next queued station. **Stop manual watering** cancels the remaining queue and returns to the schedule.
 
+The manual page refreshes its server state every 15 seconds when idle and every second during manual watering or a pump pause, and reconnects when it becomes visible or the device comes online. Backgrounded browsers may suspend network activity; it refreshes again when reopened. Unlinked stations appear unavailable rather than being hidden.
+
 Use **Admin → Saved blocks** to build and visualise continuous sequences with optional parallel station pairs. The editor uses the schedule's flow and duration rules, without gaps between groups. Opening an older block removes its fixed group times in the editing draft; saving the block does not change existing schedules. The Admin page is organisational and does not add a separate access restriction.
 
 ## Data storage
@@ -33,6 +35,8 @@ The app uses the Home Assistant Supervisor API to operate Relaysets 1–3 and en
 Add controller 4 or another controller under **Admin → Station table → Additional controllers**. The controller starts planning-only. After adoption in Home Assistant, enter the exact switch entity ID for each used output, verify the wiring and fail-off behavior, then enable and save hardware control. Scheduled runs may start immediately after enabling; unavailable relays can cause a hardware fault. Stop watering before changing additional controller settings or station assignments.
 
 Under **Admin → Station table**, edit each independently supplied station and set **Pump required** to No. New and existing stations default to Yes. Stop watering and clear any hardware fault before changing this setting. A no-pump station can run alongside a pump-required station; the pump runs while the latter needs it. Filter backwash and the bore pushbutton always run the pump and pause watering. Verify the independent water supply and Relayset 3 fail-off behavior before using no-pump stations. Displayed pump demand is not confirmation of the physical pump state.
+
+For an unlinked station on Relaysets 1–3, save its controller and output in **Admin → Station table**, then choose **Link relay** and confirm the exact wiring. Relayset 1 output 1 is reserved for the pump; each built-in relayset has eight outputs. Stop watering and clear faults before linking. Linking also enables scheduled runs for that station, which may start immediately. Verify the relay wiring and fail-off behavior before linking.
 
 A pump-required zone is turned on before the shared pump relay. Shutdown turns the pump off before closing the last pump-required zone. Startup recovery attempts to stop a persisted run. Relayset 1 relay outputs are reported as physically tested to default OFF on startup/reset and Home Assistant/network loss. Independent pump dry-run and overload protection are reported as installed and physically tested. In an emergency, physically isolate the bore pump at its local disconnect; browser controls are not the sole means of pump isolation. Verify additional relaysets' fail-off operation before connecting loads.
 
